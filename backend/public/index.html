@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriGuru - Crop Calendar 3.0</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #4CAF50;
+            --secondary-green: #45a049;
+            --accent-orange: #FF9800;
+            --text-dark: #2E7D32;
+            --background-light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #E8F5E8 0%, #F1F8E9 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 50%, #388E3C 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid var(--primary-green);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .api-test-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .result-card {
+            background: #f8f9fa;
+            border-left: 4px solid var(--primary-green);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .loading {
+            border-left-color: var(--accent-orange);
+        }
+
+        .error {
+            border-left-color: #dc3545;
+        }
+
+        .success {
+            border-left-color: var(--primary-green);
+        }
+
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .weather-item {
+            background: #e3f2fd;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .coordinate-input {
+            border-radius: 8px;
+            border: 2px solid #dee2e6;
+            padding: 8px 15px;
+            margin: 5px;
+            transition: border-color 0.3s ease;
+        }
+
+        .coordinate-input:focus {
+            border-color: var(--primary-green);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-seedling me-2"></i>AgriGuru v5.0
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#api-test">API Test</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#weather">Weather</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">
+                <i class="fas fa-calendar-alt me-3"></i>
+                Crop Calendar 3.0
+            </h1>
+            <p class="lead fs-3 mb-4">AI-Powered Agriculture Planning with Real-Time Satellite Data</p>
+            <p class="fs-5 mb-4">
+                Optimize your farming decisions with advanced satellite data, weather monitoring, 
+                and AI recommendations for sustainable agriculture.
+            </p>
+            <button class="btn btn-primary btn-lg me-3" onclick="scrollToSection('features')">
+                <i class="fas fa-rocket me-2"></i>Explore Features
+            </button>
+            <button class="btn btn-outline-light btn-lg" onclick="scrollToSection('api-test')">
+                <i class="fas fa-code me-2"></i>Test API
+            </button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 text-dark">
+                <i class="fas fa-star me-2"></i>Core Features
+            </h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-satellite"></i>
+                        </div>
+                        <h4>Satellite Data Integration</h4>
+                        <p>Real-time satellite data from Copernicus and Sentinel Hub for NDVI, soil moisture, and vegetation analysis.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-cloud-sun"></i>
+                        </div>
+                        <h4>Weather Monitoring</h4>
+                        <p>Live weather data and forecasts to help you make informed planting and harvesting decisions.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h4>AI Recommendations</h4>
+                        <p>Machine learning-powered crop recommendations based on location, soil, and environmental conditions.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>Market Data</h4>
+                        <p>Real-time mandi prices and market trends to optimize your selling decisions.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>SOS Emergency</h4>
+                        <p>Emergency support system for agricultural crises and disaster management.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4>Sustainable Practices</h4>
+                        <p>Eco-friendly farming recommendations for sustainable and profitable agriculture.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Test Section -->
+    <section id="api-test" class="py-5">
+        <div class="container">
+            <div class="api-test-section">
+                <h2 class="text-center mb-4">
+                    <i class="fas fa-code me-2"></i>API Testing Interface
+                </h2>
+                <p class="text-center text-muted mb-4">Test the various API endpoints to see the system in action</p>
+                
+                <!-- Health Check -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h5><i class="fas fa-heartbeat me-2"></i>System Health</h5>
+                        <button class="btn btn-primary" onclick="testHealthCheck()">
+                            <i class="fas fa-check-circle me-2"></i>Check System Status
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <h5><i class="fas fa-database me-2"></i>Available Endpoints</h5>
+                        <div class="small text-muted">
+                            • /api/weather/current<br>
+                            • /api/satellite-data<br>
+                            • /api/crop-calendar<br>
+                            • /api/mandi-data<br>
+                            • /api/ai-recommendations
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crop Calendar Test -->
+                <div class="mb-4">
+                    <h5><i class="fas fa-calendar me-2"></i>Crop Calendar Recommendations</h5>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <input type="number" class="form-control coordinate-input" id="cropLat" placeholder="Latitude" value="28.6139" step="any">
+                        </div>
+                        <div class="col-md-3">
+                            <input type="number" class="form-control coordinate-input" id="cropLon" placeholder="Longitude" value="77.2090" step="any">
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-control coordinate-input" id="cropType">
+                                <option value="wheat">Wheat</option>
+                                <option value="rice">Rice</option>
+                                <option value="maize">Maize</option>
+                                <option value="tomato">Tomato</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <button class="btn btn-primary" onclick="testCropCalendar()">
+                                <i class="fas fa-seedling me-1"></i>Get Recommendations
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Satellite Data Test -->
+                <div class="mb-4">
+                    <h5><i class="fas fa-satellite me-2"></i>Satellite Data</h5>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <input type="number" class="form-control coordinate-input" id="satLat" placeholder="Latitude" value="19.0760" step="any">
+                        </div>
+                        <div class="col-md-4">
+                            <input type="number" class="form-control coordinate-input" id="satLon" placeholder="Longitude" value="72.8777" step="any">
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-primary" onclick="testSatelliteData()">
+                                <i class="fas fa-satellite-dish me-1"></i>Get Satellite Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mandi Data Test -->
+                <div class="mb-4">
+                    <h5><i class="fas fa-store me-2"></i>Market Prices (Mandi Data)</h5>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <select class="form-control coordinate-input" id="mandiState">
+                                <option value="Maharashtra">Maharashtra</option>
+                                <option value="Punjab">Punjab</option>
+                                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                <option value="Haryana">Haryana</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <select class="form-control coordinate-input" id="mandiCrop">
+                                <option value="wheat">Wheat</option>
+                                <option value="rice">Rice</option>
+                                <option value="maize">Maize</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-primary" onclick="testMandiData()">
+                                <i class="fas fa-chart-line me-1"></i>Get Market Prices
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Area -->
+                <div id="apiResults"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weather Test Section -->
+    <section id="weather" class="py-5">
+        <div class="container">
+            <div class="api-test-section">
+                <h2 class="text-center mb-4">
+                    <i class="fas fa-cloud-sun me-2"></i>Weather Monitoring
+                </h2>
+                
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <input type="number" class="form-control coordinate-input" id="weatherLat" placeholder="Latitude" value="19.0760" step="any">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="number" class="form-control coordinate-input" id="weatherLon" placeholder="Longitude" value="72.8777" step="any">
+                    </div>
+                    <div class="col-md-6">
+                        <button class="btn btn-primary me-2" onclick="testWeather()">
+                            <i class="fas fa-cloud me-1"></i>Get Weather
+                        </button>
+                        <button class="btn btn-outline-primary" onclick="useCurrentLocation()">
+                            <i class="fas fa-location-arrow me-1"></i>Use My Location
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Test Locations -->
+                <div class="mb-4">
+                    <h6>Quick Test Locations:</h6>
+                    <button class="btn btn-outline-secondary btn-sm me-2" onclick="setLocation(19.0760, 72.8777, 'Mumbai')">Mumbai</button>
+                    <button class="btn btn-outline-secondary btn-sm me-2" onclick="setLocation(28.6139, 77.2090, 'Delhi')">Delhi</button>
+                    <button class="btn btn-outline-secondary btn-sm me-2" onclick="setLocation(12.9716, 77.5946, 'Bangalore')">Bangalore</button>
+                    <button class="btn btn-outline-secondary btn-sm me-2" onclick="setLocation(22.5726, 88.3639, 'Kolkata')">Kolkata</button>
+                </div>
+
+                <!-- Weather Results -->
+                <div id="weatherResults"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-seedling me-2"></i>AgriGuru v5.0</h5>
+                    <p>Empowering farmers with AI and satellite technology</p>
+                </div>
+                <div class="col-md-6">
+                    <h5>Technology Stack</h5>
+                    <p>Node.js • Express • Copernicus API • OpenWeather • HuggingFace AI</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <p>&copy; 2025 AgriGuru. Revolutionizing agriculture through technology.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_BASE = 'http://localhost:5000';
+
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function addResult(content, type = 'info', containerId = 'apiResults') {
+            const container = document.getElementById(containerId);
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `result-card ${type}`;
+            resultDiv.innerHTML = content;
+            container.insertBefore(resultDiv, container.firstChild);
+        }
+
+        function addLoading(message, containerId = 'apiResults') {
+            addResult(`<i class="fas fa-spinner fa-spin me-2"></i>${message}`, 'loading', containerId);
+        }
+
+        async function testHealthCheck() {
+            addLoading('Checking system health...');
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                
+                addResult(`
+                    <h5><i class="fas fa-check-circle text-success me-2"></i>System Status: ${data.status}</h5>
+                    <p><strong>Message:</strong> ${data.message}</p>
+                    <p><strong>Timestamp:</strong> ${new Date(data.timestamp).toLocaleString()}</p>
+                `, 'success');
+            } catch (error) {
+                addResult(`
+                    <h5><i class="fas fa-exclamation-triangle text-danger me-2"></i>Health Check Failed</h5>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                `, 'error');
+            }
+        }
+
+        async function testWeather() {
+            const lat = document.getElementById('weatherLat').value;
+            const lon = document.getElementById('weatherLon').value;
+            
+            addLoading(`Getting weather for coordinates (${lat}, ${lon})...`, 'weatherResults');
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/weather/current?latitude=${lat}&longitude=${lon}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const weather = data.data;
+                    addResult(`
+                        <h5><i class="fas fa-cloud-sun text-primary me-2"></i>Weather Data - ${weather.location.name}</h5>
+                        <div class="weather-grid">
+                            <div class="weather-item">
+                                <i class="fas fa-thermometer-half fa-2x text-danger mb-2"></i>
+                                <h6>Temperature</h6>
+                                <p>${weather.current.temperature}°C<br><small>Feels like ${weather.current.feelsLike}°C</small></p>
+                            </div>
+                            <div class="weather-item">
+                                <i class="fas fa-cloud fa-2x text-info mb-2"></i>
+                                <h6>Condition</h6>
+                                <p>${weather.weather.main}<br><small>${weather.weather.description}</small></p>
+                            </div>
+                            <div class="weather-item">
+                                <i class="fas fa-tint fa-2x text-primary mb-2"></i>
+                                <h6>Humidity</h6>
+                                <p>${weather.current.humidity}%</p>
+                            </div>
+                            <div class="weather-item">
+                                <i class="fas fa-wind fa-2x text-success mb-2"></i>
+                                <h6>Wind</h6>
+                                <p>${weather.wind.speed} km/h<br><small>${weather.wind.directionText}</small></p>
+                            </div>
+                        </div>
+                        <p><strong>Data Source:</strong> ${weather.source} | <strong>Last Updated:</strong> ${new Date(weather.lastUpdated).toLocaleString()}</p>
+                    `, 'success', 'weatherResults');
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                addResult(`
+                    <h5><i class="fas fa-exclamation-triangle text-danger me-2"></i>Weather API Error</h5>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                `, 'error', 'weatherResults');
+            }
+        }
+
+        async function testCropCalendar() {
+            const lat = document.getElementById('cropLat').value;
+            const lon = document.getElementById('cropLon').value;
+            const crop = document.getElementById('cropType').value;
+            
+            addLoading(`Getting crop calendar recommendations for ${crop}...`);
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/crop-calendar/recommendations`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        location: { latitude: parseFloat(lat), longitude: parseFloat(lon) },
+                        crop: crop
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    const recommendations = data.data;
+                    addResult(`
+                        <h5><i class="fas fa-calendar-check text-success me-2"></i>Crop Calendar for ${crop}</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Planting Window</h6>
+                                <p><strong>Season:</strong> ${recommendations.plantingWindow.season}</p>
+                                <p><strong>Optimal Start:</strong> ${recommendations.plantingWindow.optimalStart}</p>
+                                <p><strong>Optimal End:</strong> ${recommendations.plantingWindow.optimalEnd}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Environmental Conditions</h6>
+                                <p><strong>NDVI:</strong> ${recommendations.satelliteData?.ndvi || 'N/A'}</p>
+                                <p><strong>Soil Moisture:</strong> ${recommendations.satelliteData?.soilMoisture || 'N/A'}</p>
+                                <p><strong>Temperature:</strong> ${recommendations.weatherData?.temperature || 'N/A'}°C</p>
+                            </div>
+                        </div>
+                        ${recommendations.plantingWindow.recommendations ? `<p><strong>Recommendations:</strong> ${recommendations.plantingWindow.recommendations.join(', ')}</p>` : ''}
+                    `, 'success');
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                addResult(`
+                    <h5><i class="fas fa-exclamation-triangle text-danger me-2"></i>Crop Calendar Error</h5>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                `, 'error');
+            }
+        }
+
+        async function testSatelliteData() {
+            const lat = document.getElementById('satLat').value;
+            const lon = document.getElementById('satLon').value;
+            
+            addLoading(`Fetching satellite data for coordinates (${lat}, ${lon})...`);
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/satellite-data`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        location: { latitude: parseFloat(lat), longitude: parseFloat(lon) }
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    const satData = data.data;
+                    addResult(`
+                        <h5><i class="fas fa-satellite text-primary me-2"></i>Satellite Data Analysis</h5>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <h6>Vegetation Index</h6>
+                                <p><strong>NDVI:</strong> ${satData.ndvi}</p>
+                                <p><strong>EVI:</strong> ${satData.evi}</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h6>Soil Analysis</h6>
+                                <p><strong>Moisture:</strong> ${satData.soilMoisture}%</p>
+                                <p><strong>Temperature:</strong> ${satData.soilTemperature}°C</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h6>Data Quality</h6>
+                                <p><strong>Cloud Cover:</strong> ${satData.cloudCover}%</p>
+                                <p><strong>Source:</strong> ${satData.source}</p>
+                            </div>
+                        </div>
+                        <p><strong>Acquisition Date:</strong> ${new Date(satData.acquisitionDate).toLocaleString()}</p>
+                    `, 'success');
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                addResult(`
+                    <h5><i class="fas fa-exclamation-triangle text-danger me-2"></i>Satellite Data Error</h5>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                `, 'error');
+            }
+        }
+
+        async function testMandiData() {
+            const state = document.getElementById('mandiState').value;
+            const crop = document.getElementById('mandiCrop').value;
+            
+            addLoading(`Fetching mandi prices for ${crop} in ${state}...`);
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/mandi-data/prices?state=${state}&commodity=${crop}`);
+                const data = await response.json();
+                
+                if (data.success && data.data.length > 0) {
+                    const prices = data.data.slice(0, 5); // Show first 5 results
+                    let priceTable = `
+                        <h5><i class="fas fa-store text-success me-2"></i>Market Prices - ${crop} in ${state}</h5>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Market</th>
+                                        <th>Min Price</th>
+                                        <th>Max Price</th>
+                                        <th>Modal Price</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                    `;
+                    
+                    prices.forEach(price => {
+                        priceTable += `
+                            <tr>
+                                <td>${price.market}</td>
+                                <td>₹${price.minPrice}</td>
+                                <td>₹${price.maxPrice}</td>
+                                <td><strong>₹${price.modalPrice}</strong></td>
+                                <td>${price.arrivalDate}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    priceTable += `
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-muted">Showing ${prices.length} of ${data.data.length} markets. Data source: ${data.source}</p>
+                    `;
+                    
+                    addResult(priceTable, 'success');
+                } else {
+                    throw new Error(data.message || 'No market data available');
+                }
+            } catch (error) {
+                addResult(`
+                    <h5><i class="fas fa-exclamation-triangle text-danger me-2"></i>Market Data Error</h5>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                `, 'error');
+            }
+        }
+
+        function setLocation(lat, lon, name) {
+            document.getElementById('weatherLat').value = lat;
+            document.getElementById('weatherLon').value = lon;
+            testWeather();
+        }
+
+        function useCurrentLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    position => {
+                        const lat = position.coords.latitude.toFixed(4);
+                        const lon = position.coords.longitude.toFixed(4);
+                        document.getElementById('weatherLat').value = lat;
+                        document.getElementById('weatherLon').value = lon;
+                        testWeather();
+                    },
+                    error => {
+                        addResult(`
+                            <h5><i class="fas fa-exclamation-triangle text-danger me-2"></i>Location Error</h5>
+                            <p><strong>Error:</strong> ${error.message}</p>
+                        `, 'error', 'weatherResults');
+                    }
+                );
+            } else {
+                addResult(`
+                    <h5><i class="fas fa-exclamation-triangle text-danger me-2"></i>Geolocation Not Supported</h5>
+                    <p>Your browser doesn't support geolocation.</p>
+                `, 'error', 'weatherResults');
+            }
+        }
+
+        // Auto-test on page load
+        window.onload = () => {
+            testHealthCheck();
+        };
+    </script>
+</body>
+</html>
